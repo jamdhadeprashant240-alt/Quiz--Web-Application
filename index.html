@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="theme-switch" id="theme-toggle">🌙</button>
+
+<main class="app-shell">
+
+    <!-- HOME PAGE -->
+    <section id="home-page" class="panel active">
+        <div class="eyebrow">QUIZ MASTER PRO</div>
+        <h1>Test Your Knowledge</h1>
+        <p class="muted">Choose your engineering branch and challenge yourself.</p>
+
+        <input
+            id="user-name-input"
+            class="name-field"
+            type="text"
+            placeholder="Enter your name"
+        >
+
+        <button id="start-btn" class="primary-btn">
+            Continue →
+        </button>
+
+        <p class="tiny">20 Questions in Every Branch</p>
+    </section>
+
+    <!-- CATEGORY PAGE -->
+    <section id="category-page" class="panel">
+
+        <button class="back-btn" data-page="home-page">
+            ← Home
+        </button>
+
+        <div class="eyebrow">SELECT A BRANCH</div>
+        <h2>Choose Your Category</h2>
+
+        <p class="muted">
+            20 Questions • 4 Options • 15 Seconds
+        </p>
+
+        <div id="category-grid" class="category-grid"></div>
+
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz-page" class="panel">
+
+        <div class="quiz-top">
+            <button class="back-btn" id="quit-btn">← Exit</button>
+            <span id="category-title-display" class="category-pill"></span>
+        </div>
+
+        <div class="progress-meta">
+            <span id="question-count">Question 1 of 20</span>
+            <span id="score-live">Score: 0</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div class="timer-row">
+            <span>Time remaining</span>
+            <strong><span id="time-left">15</span>s</strong>
+        </div>
+
+        <h2 id="question-text">Question Loading...</h2>
+
+        <div id="options-container" class="options-grid"></div>
+
+        <p id="feedback" class="feedback">
+            Select one answer to continue.
+        </p>
+
+        <button id="next-btn" class="primary-btn" disabled>
+            Next Question →
+        </button>
+
+    </section>
+
+    <!-- RESULT PAGE -->
+    <section id="result-page" class="panel">
+
+        <div class="trophy">🏆</div>
+
+        <div class="eyebrow">QUIZ COMPLETED</div>
+
+        <h2 id="welcome-msg">Well Played!</h2>
+
+        <div class="result-grid">
+
+            <div class="result-stat">
+                <strong id="final-score">0/20</strong>
+                <span>Score</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="percentage">0%</strong>
+                <span>Accuracy</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="total-time-taken">0s</strong>
+                <span>Time</span>
+            </div>
+
+        </div>
+
+        <p id="rank-badge" class="rank-badge"></p>
+
+        <div class="result-actions">
+            <button id="review-btn" class="secondary-btn">
+                Review Answers
+            </button>
+
+            <button id="restart-btn" class="primary-btn">
+                Choose Another Branch
+            </button>
+        </div>
+
+        <div id="review-section" hidden>
+            <h3>Answer Review</h3>
+            <div id="review-list"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
